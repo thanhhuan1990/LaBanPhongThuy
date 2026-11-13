@@ -456,11 +456,9 @@ packages:
   xpromo:
     dependency: "direct main"
     description:
-      path: "."
-      ref: "1.0.7"
-      resolved-ref: 6c378f6cd1118f8c4ebaf06d6664797077e9a82d
-      url: "https://github.com/thanhhuan1990/xpromo-flutter.git"
-    source: git
+      path: "../xpromo-flutter"
+      relative: true
+    source: path
     version: "1.0.7"
   yaml:
     dependency: transitive
