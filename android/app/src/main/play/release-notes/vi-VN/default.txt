@@ -1,4 +1,4 @@
-• Mục "Ứng dụng khác": app đã cài hiện đúng nút "Mở" (trước đây có lúc vẫn hiện "Cài")
-• Thêm nút "Xem thêm" để xem thêm ứng dụng cùng nhà phát triển
-• Gợi ý ứng dụng phù hợp hơn với bạn
-• Cải thiện độ ổn định
+• La bàn to hơn, dễ nhìn hơn: thu gọn phần đầu trang và thẻ tác giả (chạm vào thẻ để xem liên hệ)
+• Nút chọn giới tính, năm sinh to và dễ bấm hơn
+• Bảng chọn năm sinh cao hơn, thấy nhiều năm hơn
+• App nhớ giới tính và năm sinh bạn đã chọn, lần sau mở là la bàn hiện đúng ngay

@@ -1,6 +1,6 @@
 # Tự Xem Phong Thuỷ – Store listing (Google Play)
 
-Package: `com.huanhuynh.la_ban_phong_thuy` · Version 1.2.1 (10) · Danh mục: **Lifestyle** (Phong cách sống) – thay thế: Tools · Ngôn ngữ mặc định: **vi-VN**
+Package: `com.huanhuynh.la_ban_phong_thuy` · Version 1.3.0 (11) · Danh mục: **Lifestyle** (Phong cách sống) – thay thế: Tools · Ngôn ngữ mặc định: **vi-VN**
 
 
 ## Listing trên Play Console (cập nhật 13/11/2026)
@@ -40,6 +40,16 @@ Mặt la bàn do thầy Nguyễn Nhan Thái Thạnh biên soạn. Cần xem phon
 Lưu ý: theo phong thuỷ Bát trạch, hướng nhà thường được xem theo tuổi của gia chủ. Để la bàn chính xác, hãy để điện thoại xa nam châm, đồ kim loại và thiết bị điện; nếu kim lệch, xoay điện thoại theo hình số 8 vài lần để hiệu chỉnh.
 
 Ứng dụng miễn phí và có quảng cáo. Nội dung phong thuỷ mang tính tham khảo theo quan niệm truyền thống.
+```
+
+## Có gì mới – 1.3.0 (≤ 500 ký tự)
+```
+<vi-VN>
+• La bàn to hơn, dễ nhìn hơn: thu gọn phần đầu trang và thẻ tác giả (chạm vào thẻ để xem liên hệ)
+• Nút chọn giới tính, năm sinh to và dễ bấm hơn
+• Bảng chọn năm sinh cao hơn, thấy nhiều năm hơn
+• App nhớ giới tính và năm sinh bạn đã chọn, lần sau mở là la bàn hiện đúng ngay
+</vi-VN>
 ```
 
 ## Có gì mới – 1.2.1 (≤ 500 ký tự)
