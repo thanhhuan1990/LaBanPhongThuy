@@ -38,7 +38,8 @@ class CompassState extends State<CompassStatefulWidget> {
             foregroundColor: Colors.white,
             elevation: 0,
             scrolledUnderElevation: 0,
-            title: const Text('Tự Xem Phong Thuỷ', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+            toolbarHeight: 46,
+            title: const Text('Tự Xem Phong Thuỷ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             actions: [
               IconButton(
                 tooltip: 'Ứng dụng khác',
@@ -53,11 +54,12 @@ class CompassState extends State<CompassStatefulWidget> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _header(el),
+                // La bàn chiếm hết phần còn lại; các phần khác đã thu gọn để la bàn to nhất có thể.
                 Expanded(child: _buildCompass(el)),
                 _profileBar(context, el),
-                const SizedBox(height: 8),
-                AuthorCard(accent: el),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
+                AuthorCard(accent: el, compact: true),
+                const SizedBox(height: 6),
                 bottomBanner(),
               ],
             ),
@@ -71,10 +73,10 @@ class CompassState extends State<CompassStatefulWidget> {
 
   Widget _header(ElementTheme el) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
       decoration: BoxDecoration(
         gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [el.primary, el.dark]),
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -87,24 +89,24 @@ class CompassState extends State<CompassStatefulWidget> {
               children: [
                 Text(
                   ready ? '${h.round()}°' : '--°',
-                  style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: Colors.white, height: 1),
+                  style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: Colors.white, height: 1),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: 3),
+                    padding: const EdgeInsets.only(bottom: 2),
                     child: Text(
                       ready ? 'Hướng ${directionName(h)}' : 'Đang dò hướng…',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Colors.white),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white),
                     ),
                   ),
                 ),
               ],
             );
           }),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Row(
             children: [
               _infoPill('Mệnh', getNguHanh(controller.year.value)),
@@ -122,22 +124,22 @@ class CompassState extends State<CompassStatefulWidget> {
   Widget _infoPill(String label, String value) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.8))),
-            const SizedBox(height: 2),
+            Text(label, style: TextStyle(fontSize: 10, color: Colors.white.withValues(alpha: 0.8))),
+            const SizedBox(height: 1),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Text(value,
-                  maxLines: 1, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: Colors.white)),
+                  maxLines: 1, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Colors.white)),
             ),
           ],
         ),
@@ -173,7 +175,7 @@ class CompassState extends State<CompassStatefulWidget> {
           );
         case CompassSensorStatus.ready:
           return Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+            padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
             child: Center(child: AspectRatio(aspectRatio: 1, child: _buildDial(el))),
           );
       }
@@ -191,7 +193,7 @@ class CompassState extends State<CompassStatefulWidget> {
         shape: CircleBorder(side: BorderSide(color: el.primary.withValues(alpha: 0.35), width: 2)),
         clipBehavior: Clip.antiAlias,
         child: Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(3),
           alignment: Alignment.center,
           child: Stack(
             alignment: Alignment.center,
@@ -240,7 +242,7 @@ class CompassState extends State<CompassStatefulWidget> {
     final String gender = controller.gender.value;
     final int year = controller.year.value.year;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Expanded(
@@ -258,10 +260,12 @@ class CompassState extends State<CompassStatefulWidget> {
                 selectedForegroundColor: Colors.white,
                 foregroundColor: Palette.ink,
                 side: const BorderSide(color: Palette.line),
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           Expanded(
             child: OutlinedButton(
               onPressed: () => _pickYear(context, el),
@@ -269,7 +273,9 @@ class CompassState extends State<CompassStatefulWidget> {
                 backgroundColor: Palette.card,
                 foregroundColor: Palette.ink,
                 side: const BorderSide(color: Palette.line),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

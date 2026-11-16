@@ -54,12 +54,16 @@ Future<void> _open(String url) async {
 }
 
 class AuthorCard extends StatelessWidget {
-  const AuthorCard({super.key, required this.accent});
+  const AuthorCard({super.key, required this.accent, this.compact = false});
 
   final ElementTheme accent;
 
+  /// Bản gọn 1 dòng (ấn triện nhỏ + tên tác giả) để nhường chỗ cho la bàn; chạm vẫn mở bảng liên hệ đầy đủ.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
+    if (compact) return _compact(context);
     void copyAccount() {
       Clipboard.setData(const ClipboardData(text: Author.bankAccount));
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Đã sao chép số tài khoản')));
@@ -125,6 +129,51 @@ class AuthorCard extends StatelessWidget {
                     ],
                   ),
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+extension on AuthorCard {
+  Widget _compact(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Material(
+        color: Palette.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Palette.line),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => showAuthorSheet(context, accent),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 5, 6, 5),
+            child: Row(
+              children: [
+                const _Seal(height: 26),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('TÁC GIẢ LA BÀN · chạm để xem liên hệ',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 9.5, letterSpacing: 0.8, fontWeight: FontWeight.w600, color: accent.primary)),
+                      const Text(Author.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Palette.ink, fontFamily: 'serif')),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded, size: 20, color: Palette.muted),
               ],
             ),
           ),
