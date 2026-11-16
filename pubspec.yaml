@@ -40,6 +40,8 @@ dependencies:
   flutter_compass: 0.8.1
   permission_handler: 13.0.2
   url_launcher: 6.3.3
+  # Lưu giới tính + năm sinh đã chọn cho lần mở sau
+  shared_preferences: ^2.5.3
 
   # Quảng bá chéo: https://github.com/thanhhuan1990/xpromo-flutter
   # Phát triển cục bộ: pubspec_overrides.yaml trỏ tới ../xpromo-flutter (không commit).

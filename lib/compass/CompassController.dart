@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:la_ban_phong_thuy/utils/CanChiUtils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../ui/palette.dart';
 import '../utils/ad_helper.dart';
@@ -22,16 +23,44 @@ class CompassController extends GetxController {
   var count = 0.obs;
   increment() => count++;
 
+  static const String _kGender = 'profile_gender';
+  static const String _kBirthYear = 'profile_birth_year';
+
   var gender = "Nam".obs;
   setGender(String gender) {
     this.gender.value = gender;
     _onProfileChanged();
+    _saveProfile();
   }
 
   var year = DateTime.now().obs;
   setYear(DateTime year) {
     this.year.value = year;
     _onProfileChanged();
+    _saveProfile();
+  }
+
+  /// Giới tính + năm sinh lần trước: mở app là áp dụng luôn.
+  Future<void> _loadProfile() async {
+    try {
+      final SharedPreferences p = await SharedPreferences.getInstance();
+      final String? g = p.getString(_kGender);
+      final int? y = p.getInt(_kBirthYear);
+      if (g == 'Nam' || g == 'Nữ') gender.value = g!;
+      if (y != null && y > 1800 && y < 2300) year.value = DateTime(y, 1);
+    } catch (e) {
+      logWarning('Không đọc được hồ sơ đã lưu: $e');
+    }
+  }
+
+  Future<void> _saveProfile() async {
+    try {
+      final SharedPreferences p = await SharedPreferences.getInstance();
+      await p.setString(_kGender, gender.value);
+      await p.setInt(_kBirthYear, year.value.year);
+    } catch (e) {
+      logWarning('Không lưu được hồ sơ: $e');
+    }
   }
 
   // A lookup is completed when, after changing gender/year, the user turns the phone
@@ -55,6 +84,7 @@ class CompassController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _loadProfile();
 
     // The compass sensor does not need location permission, so start listening right away.
     _registerListener();

@@ -260,7 +260,7 @@ class CompassState extends State<CompassStatefulWidget> {
                 selectedForegroundColor: Colors.white,
                 foregroundColor: Palette.ink,
                 side: const BorderSide(color: Palette.line),
-                visualDensity: VisualDensity.compact,
+                minimumSize: const Size(0, 44),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
@@ -273,8 +273,8 @@ class CompassState extends State<CompassStatefulWidget> {
                 backgroundColor: Palette.card,
                 foregroundColor: Palette.ink,
                 side: const BorderSide(color: Palette.line),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                minimumSize: const Size(0, 44),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Row(
@@ -298,12 +298,14 @@ class CompassState extends State<CompassStatefulWidget> {
     return showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
       backgroundColor: Palette.paper,
       builder: (ctx) => Theme(
         data: theme,
         child: SafeArea(
           child: SizedBox(
-            height: 380,
+            // Cao tới 75% màn hình để thấy được nhiều năm hơn.
+            height: MediaQuery.of(ctx).size.height * 0.75,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
