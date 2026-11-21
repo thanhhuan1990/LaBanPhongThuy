@@ -142,6 +142,12 @@ class AdHelper {
     }
   }
 
+  /// true nếu đang hiện hoặc vừa hiện quảng cáo toàn màn hình (< 60 giây) – lúc này không mời đánh giá.
+  static bool get recentlyShowedFullScreenAd {
+    final DateTime? last = _lastInterstitialShownAt;
+    return _isShowingInterstitial || (last != null && DateTime.now().difference(last) < const Duration(seconds: 60));
+  }
+
   static bool _canShowInterstitial() {
     final String? skipReason = _interstitialSkipReason();
     if (skipReason != null) {

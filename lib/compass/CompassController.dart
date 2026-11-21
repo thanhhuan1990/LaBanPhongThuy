@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../ui/palette.dart';
 import '../utils/ad_helper.dart';
 import '../utils/logger.dart';
+import '../utils/review_helper.dart';
 
 enum CompassSensorStatus { waiting, ready, error, unsupported }
 
@@ -132,6 +133,8 @@ class CompassController extends GetxController {
     _lookupTimer = Timer(_lookupStableDuration, () {
       _awaitingLookup = false;
       AdHelper.onLookupCompleted();
+      // Xem xong một hướng → có thể mời đánh giá (tự bỏ qua nếu vừa hiện quảng cáo).
+      ReviewHelper.onHappyMoment();
     });
   }
 

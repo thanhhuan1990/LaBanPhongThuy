@@ -10,10 +10,12 @@ import 'package:xpromo/xpromo.dart';
 import 'compass/CompassStatefulWidget.dart';
 import 'ui/palette.dart';
 import 'utils/ad_helper.dart';
+import 'utils/review_helper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  unawaited(ReviewHelper.recordActiveDay());
   // Quảng bá chéo các app khác của HuanHuynh (package xpromo-flutter). Không chặn khởi động nếu lỗi.
   try {
     await XPromo.init(const XPromoConfig(
