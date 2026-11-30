@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -10,6 +11,12 @@ class AdHelper {
   // Google's sample ad unit IDs, used in debug builds to avoid invalid traffic on real units.
   static const String _testBannerAdUnitId = 'ca-app-pub-3940256099942544/9214589741';
   static const String _testInterstitialAdUnitId = 'ca-app-pub-3940256099942544/1033173712';
+  static const String _testBannerAdUnitIdIOS = 'ca-app-pub-3940256099942544/2435281174';
+  static const String _testInterstitialAdUnitIdIOS = 'ca-app-pub-3940256099942544/4411468910';
+
+  // TODO(iOS): dán ad unit iOS từ AdMob (app iOS ~2997503199). Khi còn rỗng, bản iOS release không tải quảng cáo.
+  static const String _bannerHomeIOS = 'ca-app-pub-9710312053534636/5665909466';
+  static const String _interstitialIOS = 'ca-app-pub-9710312053534636/6975121705';
 
   /// Requests the latest consent info (UMP) and shows the consent form if required.
   /// Completes when ads may be requested; failures are logged and do not block the app.
@@ -55,11 +62,11 @@ class AdHelper {
 
   static String getBannerAdUnitId(String screen) {
     if (kDebugMode) {
-      return _testBannerAdUnitId;
+      return Platform.isIOS ? _testBannerAdUnitIdIOS : _testBannerAdUnitId;
     }
     switch (screen) {
       case 'Home':
-        return 'ca-app-pub-9710312053534636/7759249793';
+        return Platform.isIOS ? _bannerHomeIOS : 'ca-app-pub-9710312053534636/7759249793';
       default:
         return '';
     }
@@ -67,11 +74,11 @@ class AdHelper {
 
   static String getInterstitialAdUnitId({String? screen}) {
     if (kDebugMode) {
-      return _testInterstitialAdUnitId;
+      return Platform.isIOS ? _testInterstitialAdUnitIdIOS : _testInterstitialAdUnitId;
     }
     switch (screen) {
       default:
-        return 'ca-app-pub-9710312053534636/4414901158';
+        return Platform.isIOS ? _interstitialIOS : 'ca-app-pub-9710312053534636/4414901158';
     }
   }
 
@@ -98,6 +105,9 @@ class AdHelper {
   static void createInterstitialAd({String? screen}) {
     _sessionStart ??= DateTime.now();
     if (_interstitialAd != null || _isLoadingInterstitial) {
+      return;
+    }
+    if (getInterstitialAdUnitId(screen: screen).isEmpty) {
       return;
     }
     _isLoadingInterstitial = true;

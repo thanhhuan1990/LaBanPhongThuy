@@ -182,7 +182,7 @@ class CompassController extends GetxController {
   int _bannerRetries = 0;
 
   Future<void> _createAnchoredBanner() async {
-    if (anchoredBanner.value != null) {
+    if (anchoredBanner.value != null || AdHelper.getBannerAdUnitId('Home').isEmpty) {
       return;
     }
     final AnchoredAdaptiveBannerAdSize? size = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
